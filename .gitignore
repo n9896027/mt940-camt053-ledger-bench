@@ -1,0 +1,4 @@
+.scratch/
+node_modules/
+.DS_Store
+/w2-s7-report.md

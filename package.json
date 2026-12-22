@@ -1,0 +1,13 @@
+{
+  "name": "mt940-camt053-ledger-bench",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline reconciliation profiles and synthetic bank statements for ERP imports",
+  "license": "MIT",
+  "bin": { "ledger-bench": "./bin/ledger-bench.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node bin/ledger-bench.mjs bench"
+  }
+}

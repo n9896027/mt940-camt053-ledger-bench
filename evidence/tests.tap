@@ -1,0 +1,484 @@
+TAP version 13
+# Subtest: the independent oracle covers every sample, exactly five per category
+ok 1 - the independent oracle covers every sample, exactly five per category
+  ---
+  duration_ms: 1.610916
+  type: 'test'
+  ...
+# Subtest: mt940/year-turn.mt940 | parse and reconcile against independent cents
+ok 2 - mt940/year-turn.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 64.884292
+  type: 'test'
+  ...
+# Subtest: mt940/year-turn.mt940 | export exact bank rows
+ok 3 - mt940/year-turn.mt940 | export exact bank rows
+  ---
+  duration_ms: 64.505666
+  type: 'test'
+  ...
+# Subtest: mt940/year-turn.mt940 | one-cent mutation rejected
+ok 4 - mt940/year-turn.mt940 | one-cent mutation rejected
+  ---
+  duration_ms: 65.378458
+  type: 'test'
+  ...
+# Subtest: mt940/freight.mt940 | parse and reconcile against independent cents
+ok 5 - mt940/freight.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 64.574084
+  type: 'test'
+  ...
+# Subtest: mt940/freight.mt940 | export exact bank rows
+ok 6 - mt940/freight.mt940 | export exact bank rows
+  ---
+  duration_ms: 66.643541
+  type: 'test'
+  ...
+# Subtest: mt940/freight.mt940 | one-cent mutation rejected
+ok 7 - mt940/freight.mt940 | one-cent mutation rejected
+  ---
+  duration_ms: 78.246666
+  type: 'test'
+  ...
+# Subtest: mt940/overdraft.mt940 | parse and reconcile against independent cents
+ok 8 - mt940/overdraft.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 76.354667
+  type: 'test'
+  ...
+# Subtest: mt940/overdraft.mt940 | export exact bank rows
+ok 9 - mt940/overdraft.mt940 | export exact bank rows
+  ---
+  duration_ms: 97.587334
+  type: 'test'
+  ...
+# Subtest: mt940/overdraft.mt940 | one-cent mutation rejected
+ok 10 - mt940/overdraft.mt940 | one-cent mutation rejected
+  ---
+  duration_ms: 77.554417
+  type: 'test'
+  ...
+# Subtest: mt940/refund.mt940 | parse and reconcile against independent cents
+ok 11 - mt940/refund.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 76.225333
+  type: 'test'
+  ...
+# Subtest: mt940/refund.mt940 | export exact bank rows
+ok 12 - mt940/refund.mt940 | export exact bank rows
+  ---
+  duration_ms: 77.517375
+  type: 'test'
+  ...
+# Subtest: mt940/refund.mt940 | one-cent mutation rejected
+ok 13 - mt940/refund.mt940 | one-cent mutation rejected
+  ---
+  duration_ms: 73.963166
+  type: 'test'
+  ...
+# Subtest: mt940/sweep.mt940 | parse and reconcile against independent cents
+ok 14 - mt940/sweep.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 71.842541
+  type: 'test'
+  ...
+# Subtest: mt940/sweep.mt940 | export exact bank rows
+ok 15 - mt940/sweep.mt940 | export exact bank rows
+  ---
+  duration_ms: 75.011833
+  type: 'test'
+  ...
+# Subtest: mt940/sweep.mt940 | one-cent mutation rejected
+ok 16 - mt940/sweep.mt940 | one-cent mutation rejected
+  ---
+  duration_ms: 69.4595
+  type: 'test'
+  ...
+# Subtest: camt053/sepa.xml | parse and reconcile against independent cents
+ok 17 - camt053/sepa.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 69.785584
+  type: 'test'
+  ...
+# Subtest: camt053/sepa.xml | export exact bank rows
+ok 18 - camt053/sepa.xml | export exact bank rows
+  ---
+  duration_ms: 68.487083
+  type: 'test'
+  ...
+# Subtest: camt053/sepa.xml | one-cent mutation rejected
+ok 19 - camt053/sepa.xml | one-cent mutation rejected
+  ---
+  duration_ms: 68.511542
+  type: 'test'
+  ...
+# Subtest: camt053/payroll.xml | parse and reconcile against independent cents
+ok 20 - camt053/payroll.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 67.872625
+  type: 'test'
+  ...
+# Subtest: camt053/payroll.xml | export exact bank rows
+ok 21 - camt053/payroll.xml | export exact bank rows
+  ---
+  duration_ms: 68.091834
+  type: 'test'
+  ...
+# Subtest: camt053/payroll.xml | one-cent mutation rejected
+ok 22 - camt053/payroll.xml | one-cent mutation rejected
+  ---
+  duration_ms: 68.083042
+  type: 'test'
+  ...
+# Subtest: camt053/collection.xml | parse and reconcile against independent cents
+ok 23 - camt053/collection.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 62.168334
+  type: 'test'
+  ...
+# Subtest: camt053/collection.xml | export exact bank rows
+ok 24 - camt053/collection.xml | export exact bank rows
+  ---
+  duration_ms: 62.762
+  type: 'test'
+  ...
+# Subtest: camt053/collection.xml | one-cent mutation rejected
+ok 25 - camt053/collection.xml | one-cent mutation rejected
+  ---
+  duration_ms: 62.533583
+  type: 'test'
+  ...
+# Subtest: camt053/clearing.xml | parse and reconcile against independent cents
+ok 26 - camt053/clearing.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 62.649292
+  type: 'test'
+  ...
+# Subtest: camt053/clearing.xml | export exact bank rows
+ok 27 - camt053/clearing.xml | export exact bank rows
+  ---
+  duration_ms: 64.888375
+  type: 'test'
+  ...
+# Subtest: camt053/clearing.xml | one-cent mutation rejected
+ok 28 - camt053/clearing.xml | one-cent mutation rejected
+  ---
+  duration_ms: 63.99875
+  type: 'test'
+  ...
+# Subtest: camt053/treasury.xml | parse and reconcile against independent cents
+ok 29 - camt053/treasury.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 63.908708
+  type: 'test'
+  ...
+# Subtest: camt053/treasury.xml | export exact bank rows
+ok 30 - camt053/treasury.xml | export exact bank rows
+  ---
+  duration_ms: 63.065666
+  type: 'test'
+  ...
+# Subtest: camt053/treasury.xml | one-cent mutation rejected
+ok 31 - camt053/treasury.xml | one-cent mutation rejected
+  ---
+  duration_ms: 64.441792
+  type: 'test'
+  ...
+# Subtest: qif/travel.qif | parse and reconcile against independent cents
+ok 32 - qif/travel.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 62.500583
+  type: 'test'
+  ...
+# Subtest: qif/travel.qif | export exact bank rows
+ok 33 - qif/travel.qif | export exact bank rows
+  ---
+  duration_ms: 63.854709
+  type: 'test'
+  ...
+# Subtest: qif/travel.qif | one-cent mutation rejected
+ok 34 - qif/travel.qif | one-cent mutation rejected
+  ---
+  duration_ms: 63.659709
+  type: 'test'
+  ...
+# Subtest: qif/consulting.qif | parse and reconcile against independent cents
+ok 35 - qif/consulting.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 62.07225
+  type: 'test'
+  ...
+# Subtest: qif/consulting.qif | export exact bank rows
+ok 36 - qif/consulting.qif | export exact bank rows
+  ---
+  duration_ms: 64.779375
+  type: 'test'
+  ...
+# Subtest: qif/consulting.qif | one-cent mutation rejected
+ok 37 - qif/consulting.qif | one-cent mutation rejected
+  ---
+  duration_ms: 63.756833
+  type: 'test'
+  ...
+# Subtest: qif/dues.qif | parse and reconcile against independent cents
+ok 38 - qif/dues.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.400417
+  type: 'test'
+  ...
+# Subtest: qif/dues.qif | export exact bank rows
+ok 39 - qif/dues.qif | export exact bank rows
+  ---
+  duration_ms: 62.852417
+  type: 'test'
+  ...
+# Subtest: qif/dues.qif | one-cent mutation rejected
+ok 40 - qif/dues.qif | one-cent mutation rejected
+  ---
+  duration_ms: 64.246667
+  type: 'test'
+  ...
+# Subtest: qif/leap.qif | parse and reconcile against independent cents
+ok 41 - qif/leap.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 62.990416
+  type: 'test'
+  ...
+# Subtest: qif/leap.qif | export exact bank rows
+ok 42 - qif/leap.qif | export exact bank rows
+  ---
+  duration_ms: 63.1535
+  type: 'test'
+  ...
+# Subtest: qif/leap.qif | one-cent mutation rejected
+ok 43 - qif/leap.qif | one-cent mutation rejected
+  ---
+  duration_ms: 61.056041
+  type: 'test'
+  ...
+# Subtest: qif/escrow.qif | parse and reconcile against independent cents
+ok 44 - qif/escrow.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 60.758958
+  type: 'test'
+  ...
+# Subtest: qif/escrow.qif | export exact bank rows
+ok 45 - qif/escrow.qif | export exact bank rows
+  ---
+  duration_ms: 61.447125
+  type: 'test'
+  ...
+# Subtest: qif/escrow.qif | one-cent mutation rejected
+ok 46 - qif/escrow.qif | one-cent mutation rejected
+  ---
+  duration_ms: 61.430209
+  type: 'test'
+  ...
+# Subtest: iif/invoice.iif | parse and reconcile against independent cents
+ok 47 - iif/invoice.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.970709
+  type: 'test'
+  ...
+# Subtest: iif/invoice.iif | export exact bank rows
+ok 48 - iif/invoice.iif | export exact bank rows
+  ---
+  duration_ms: 64.442084
+  type: 'test'
+  ...
+# Subtest: iif/invoice.iif | one-cent mutation rejected
+ok 49 - iif/invoice.iif | one-cent mutation rejected
+  ---
+  duration_ms: 61.147542
+  type: 'test'
+  ...
+# Subtest: iif/factoring.iif | parse and reconcile against independent cents
+ok 50 - iif/factoring.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.206708
+  type: 'test'
+  ...
+# Subtest: iif/factoring.iif | export exact bank rows
+ok 51 - iif/factoring.iif | export exact bank rows
+  ---
+  duration_ms: 60.642417
+  type: 'test'
+  ...
+# Subtest: iif/factoring.iif | one-cent mutation rejected
+ok 52 - iif/factoring.iif | one-cent mutation rejected
+  ---
+  duration_ms: 62.13875
+  type: 'test'
+  ...
+# Subtest: iif/goods.iif | parse and reconcile against independent cents
+ok 53 - iif/goods.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.968334
+  type: 'test'
+  ...
+# Subtest: iif/goods.iif | export exact bank rows
+ok 54 - iif/goods.iif | export exact bank rows
+  ---
+  duration_ms: 61.361083
+  type: 'test'
+  ...
+# Subtest: iif/goods.iif | one-cent mutation rejected
+ok 55 - iif/goods.iif | one-cent mutation rejected
+  ---
+  duration_ms: 61.271292
+  type: 'test'
+  ...
+# Subtest: iif/duty.iif | parse and reconcile against independent cents
+ok 56 - iif/duty.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.26025
+  type: 'test'
+  ...
+# Subtest: iif/duty.iif | export exact bank rows
+ok 57 - iif/duty.iif | export exact bank rows
+  ---
+  duration_ms: 62.155083
+  type: 'test'
+  ...
+# Subtest: iif/duty.iif | one-cent mutation rejected
+ok 58 - iif/duty.iif | one-cent mutation rejected
+  ---
+  duration_ms: 61.035708
+  type: 'test'
+  ...
+# Subtest: iif/merchant.iif | parse and reconcile against independent cents
+ok 59 - iif/merchant.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 64.372334
+  type: 'test'
+  ...
+# Subtest: iif/merchant.iif | export exact bank rows
+ok 60 - iif/merchant.iif | export exact bank rows
+  ---
+  duration_ms: 63.170375
+  type: 'test'
+  ...
+# Subtest: iif/merchant.iif | one-cent mutation rejected
+ok 61 - iif/merchant.iif | one-cent mutation rejected
+  ---
+  duration_ms: 61.902458
+  type: 'test'
+  ...
+# Subtest: faults/cent.mt940 | parse and reconcile against independent cents
+ok 62 - faults/cent.mt940 | parse and reconcile against independent cents
+  ---
+  duration_ms: 60.506584
+  type: 'test'
+  ...
+# Subtest: faults/cent.mt940 | reject CSV without output
+ok 63 - faults/cent.mt940 | reject CSV without output
+  ---
+  duration_ms: 62.626541
+  type: 'test'
+  ...
+# Subtest: faults/truncated.xml | parse and reconcile against independent cents
+ok 64 - faults/truncated.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 59.853625
+  type: 'test'
+  ...
+# Subtest: faults/truncated.xml | reject CSV without output
+ok 65 - faults/truncated.xml | reject CSV without output
+  ---
+  duration_ms: 59.411083
+  type: 'test'
+  ...
+# Subtest: faults/mixed.xml | parse and reconcile against independent cents
+ok 66 - faults/mixed.xml | parse and reconcile against independent cents
+  ---
+  duration_ms: 61.422292
+  type: 'test'
+  ...
+# Subtest: faults/mixed.xml | reject CSV without output
+ok 67 - faults/mixed.xml | reject CSV without output
+  ---
+  duration_ms: 61.136791
+  type: 'test'
+  ...
+# Subtest: faults/duplicate.qif | parse and reconcile against independent cents
+ok 68 - faults/duplicate.qif | parse and reconcile against independent cents
+  ---
+  duration_ms: 60.916042
+  type: 'test'
+  ...
+# Subtest: faults/duplicate.qif | reject CSV without output
+ok 69 - faults/duplicate.qif | reject CSV without output
+  ---
+  duration_ms: 63.808125
+  type: 'test'
+  ...
+# Subtest: faults/split.iif | parse and reconcile against independent cents
+ok 70 - faults/split.iif | parse and reconcile against independent cents
+  ---
+  duration_ms: 66.146125
+  type: 'test'
+  ...
+# Subtest: faults/split.iif | reject CSV without output
+ok 71 - faults/split.iif | reject CSV without output
+  ---
+  duration_ms: 69.556875
+  type: 'test'
+  ...
+# Subtest: CLI usage, file bounds, symlinks and non-overwrite guarantees
+ok 72 - CLI usage, file bounds, symlinks and non-overwrite guarantees
+  ---
+  duration_ms: 626.13725
+  type: 'test'
+  ...
+# Subtest: bench, JSON and self-contained dashboard agree with the corpus
+ok 73 - bench, JSON and self-contained dashboard agree with the corpus
+  ---
+  duration_ms: 3.922958
+  type: 'test'
+  ...
+# Subtest: signed integer round-trips include large values and cent boundaries
+ok 74 - signed integer round-trips include large values and cent boundaries
+  ---
+  duration_ms: 2.015791
+  type: 'test'
+  ...
+# Subtest: MT940 reversals, cross-year booking dates and original bank IDs
+ok 75 - MT940 reversals, cross-year booking dates and original bank IDs
+  ---
+  duration_ms: 1.824584
+  type: 'test'
+  ...
+# Subtest: XML consumes the full document and only known entities, structures and currency scales
+ok 76 - XML consumes the full document and only known entities, structures and currency scales
+  ---
+  duration_ms: 2.695917
+  type: 'test'
+  ...
+# Subtest: QIF strict grouping, dates, delimiters, quotes and spreadsheet protection
+ok 77 - QIF strict grouping, dates, delimiters, quotes and spreadsheet protection
+  ---
+  duration_ms: 1.045125
+  type: 'test'
+  ...
+# Subtest: IIF validates each offset group even if two errors cancel globally
+ok 78 - IIF validates each offset group even if two errors cancel globally
+  ---
+  duration_ms: 0.306875
+  type: 'test'
+  ...
+# Subtest: content detection, CRLF and UTF-8 BOM never bypass complete input checks
+ok 79 - content detection, CRLF and UTF-8 BOM never bypass complete input checks
+  ---
+  duration_ms: 0.6945
+  type: 'test'
+  ...
+1..79
+# tests 79
+# suites 0
+# pass 79
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5294.554083

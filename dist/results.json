@@ -1,0 +1,1077 @@
+{
+  "summary": {
+    "total": 25,
+    "parsed": 24,
+    "normal": 20,
+    "reconciled": 20,
+    "exported": 20,
+    "faults": 5,
+    "blocked": 5
+  },
+  "samples": [
+    {
+      "id": "01",
+      "file": "mt940/year-turn.mt940",
+      "title": "Year-end reversals",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "EUR",
+      "opening": "100000",
+      "closing": "115674",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2025-12-30",
+          "booked": "2025-12-30",
+          "ref": "REF011",
+          "bankRef": "BANK011",
+          "marker": "C",
+          "currency": "EUR",
+          "amount": "25000",
+          "memo": "SEPA credit"
+        },
+        {
+          "date": "2025-12-31",
+          "booked": "2026-01-01",
+          "ref": "REF012",
+          "bankRef": "BANK012",
+          "marker": "D",
+          "currency": "EUR",
+          "amount": "-9100",
+          "memo": "Port charges"
+        },
+        {
+          "date": "2026-01-01",
+          "booked": "2026-01-01",
+          "ref": "REF013",
+          "bankRef": "BANK013",
+          "marker": "RD",
+          "currency": "EUR",
+          "amount": "125",
+          "memo": "Fee reversal"
+        },
+        {
+          "date": "2026-01-02",
+          "booked": "2026-01-02",
+          "ref": "REF014",
+          "bankRef": "BANK014",
+          "marker": "RC",
+          "currency": "EUR",
+          "amount": "-351",
+          "memo": "Credit correction"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "15674",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2025-12-30,2025-12-30,\"REF011\",EUR,25000,250.00,\"SEPA credit\"\r\n2025-12-31,2026-01-01,\"REF012\",EUR,-9100,-91.00,\"Port charges\"\r\n2026-01-01,2026-01-01,\"REF013\",EUR,125,1.25,\"Fee reversal\"\r\n2026-01-02,2026-01-02,\"REF014\",EUR,-351,-3.51,\"Credit correction\"\r\n"
+    },
+    {
+      "id": "02",
+      "file": "mt940/freight.mt940",
+      "title": "Freight settlement",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "GBP",
+      "opening": "240050",
+      "closing": "40015",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-04-07",
+          "booked": "2026-04-07",
+          "ref": "REF021",
+          "bankRef": "BANK021",
+          "marker": "D",
+          "currency": "GBP",
+          "amount": "-199999",
+          "memo": "Rail freight"
+        },
+        {
+          "date": "2026-04-09",
+          "booked": "2026-04-09",
+          "ref": "REF022",
+          "bankRef": "BANK022",
+          "marker": "D",
+          "currency": "GBP",
+          "amount": "-36",
+          "memo": "Handling fee"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-200035",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-07,2026-04-07,\"REF021\",GBP,-199999,-1999.99,\"Rail freight\"\r\n2026-04-09,2026-04-09,\"REF022\",GBP,-36,-0.36,\"Handling fee\"\r\n"
+    },
+    {
+      "id": "03",
+      "file": "mt940/overdraft.mt940",
+      "title": "Overdraft recovery",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "CHF",
+      "opening": "-7005",
+      "closing": "2550",
+      "balanceCurrencies": [
+        "CHF",
+        "CHF"
+      ],
+      "rows": [
+        {
+          "date": "2026-08-10",
+          "booked": "2026-08-10",
+          "ref": "REF031",
+          "bankRef": "BANK031",
+          "marker": "C",
+          "currency": "CHF",
+          "amount": "10000",
+          "memo": "Zurich transfer"
+        },
+        {
+          "date": "2026-08-11",
+          "booked": "2026-08-11",
+          "ref": "REF032",
+          "bankRef": "BANK032",
+          "marker": "D",
+          "currency": "CHF",
+          "amount": "-500",
+          "memo": "Custody"
+        },
+        {
+          "date": "2026-08-12",
+          "booked": "2026-08-12",
+          "ref": "REF033",
+          "bankRef": "BANK033",
+          "marker": "RD",
+          "currency": "CHF",
+          "amount": "55",
+          "memo": "Refund"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "9555",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-08-10,2026-08-10,\"REF031\",CHF,10000,100.00,\"Zurich transfer\"\r\n2026-08-11,2026-08-11,\"REF032\",CHF,-500,-5.00,\"Custody\"\r\n2026-08-12,2026-08-12,\"REF033\",CHF,55,0.55,\"Refund\"\r\n"
+    },
+    {
+      "id": "04",
+      "file": "mt940/refund.mt940",
+      "title": "Refund recall",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "USD",
+      "opening": "30250",
+      "closing": "-21305",
+      "balanceCurrencies": [
+        "USD",
+        "USD"
+      ],
+      "rows": [
+        {
+          "date": "2026-09-01",
+          "booked": "2026-09-01",
+          "ref": "REF041",
+          "bankRef": "BANK041",
+          "marker": "D",
+          "currency": "USD",
+          "amount": "-50555",
+          "memo": "Customs duty"
+        },
+        {
+          "date": "2026-09-02",
+          "booked": "2026-09-02",
+          "ref": "REF042",
+          "bankRef": "BANK042",
+          "marker": "C",
+          "currency": "USD",
+          "amount": "1000",
+          "memo": "Tax refund"
+        },
+        {
+          "date": "2026-09-04",
+          "booked": "2026-09-04",
+          "ref": "REF043",
+          "bankRef": "BANK043",
+          "marker": "RC",
+          "currency": "USD",
+          "amount": "-2000",
+          "memo": "Recall"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-51555",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-09-01,2026-09-01,\"REF041\",USD,-50555,-505.55,\"Customs duty\"\r\n2026-09-02,2026-09-02,\"REF042\",USD,1000,10.00,\"Tax refund\"\r\n2026-09-04,2026-09-04,\"REF043\",USD,-2000,-20.00,\"Recall\"\r\n"
+    },
+    {
+      "id": "05",
+      "file": "mt940/sweep.mt940",
+      "title": "Zero balance sweep",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "SEK",
+      "opening": "11200",
+      "closing": "0",
+      "balanceCurrencies": [
+        "SEK",
+        "SEK"
+      ],
+      "rows": [
+        {
+          "date": "2026-03-12",
+          "booked": "2026-03-12",
+          "ref": "REF051",
+          "bankRef": "BANK051",
+          "marker": "C",
+          "currency": "SEK",
+          "amount": "800",
+          "memo": "Settlement"
+        },
+        {
+          "date": "2026-03-13",
+          "booked": "2026-03-13",
+          "ref": "REF052",
+          "bankRef": "BANK052",
+          "marker": "D",
+          "currency": "SEK",
+          "amount": "-12000",
+          "memo": "Treasury sweep"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-11200",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-03-12,2026-03-12,\"REF051\",SEK,800,8.00,\"Settlement\"\r\n2026-03-13,2026-03-13,\"REF052\",SEK,-12000,-120.00,\"Treasury sweep\"\r\n"
+    },
+    {
+      "id": "06",
+      "file": "camt053/sepa.xml",
+      "title": "SEPA collections",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "EUR",
+      "opening": "50000",
+      "closing": "70199",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2026-05-04",
+          "booked": "2026-05-04",
+          "ref": "REF061",
+          "currency": "EUR",
+          "amount": "30000",
+          "marker": "CRDT",
+          "memo": "Parts & service"
+        },
+        {
+          "date": "2026-05-05",
+          "booked": "2026-05-05",
+          "ref": "REF062",
+          "currency": "EUR",
+          "amount": "-9801",
+          "marker": "DBIT",
+          "memo": "SEPA debit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "20199",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-05-04,2026-05-04,\"REF061\",EUR,30000,300.00,\"Parts & service\"\r\n2026-05-05,2026-05-05,\"REF062\",EUR,-9801,-98.01,\"SEPA debit\"\r\n"
+    },
+    {
+      "id": "07",
+      "file": "camt053/payroll.xml",
+      "title": "Payroll batch",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "GBP",
+      "opening": "920000",
+      "closing": "619985",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-06-01",
+          "booked": "2026-06-01",
+          "ref": "REF071",
+          "currency": "GBP",
+          "amount": "-120000",
+          "marker": "DBIT",
+          "memo": "Payroll A"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF072",
+          "currency": "GBP",
+          "amount": "-180000",
+          "marker": "DBIT",
+          "memo": "Payroll B"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF073",
+          "currency": "GBP",
+          "amount": "-15",
+          "marker": "DBIT",
+          "memo": "Batch fee"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-300015",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-06-01,2026-06-01,\"REF071\",GBP,-120000,-1200.00,\"Payroll A\"\r\n2026-06-02,2026-06-02,\"REF072\",GBP,-180000,-1800.00,\"Payroll B\"\r\n2026-06-02,2026-06-02,\"REF073\",GBP,-15,-0.15,\"Batch fee\"\r\n"
+    },
+    {
+      "id": "08",
+      "file": "camt053/collection.xml",
+      "title": "Collection credit",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "DKK",
+      "opening": "-9500",
+      "closing": "10550",
+      "balanceCurrencies": [
+        "DKK",
+        "DKK"
+      ],
+      "rows": [
+        {
+          "date": "2026-07-21",
+          "booked": "2026-07-21",
+          "ref": "REF081",
+          "currency": "DKK",
+          "amount": "22050",
+          "marker": "CRDT",
+          "memo": "Copenhagen collection"
+        },
+        {
+          "date": "2026-07-22",
+          "booked": "2026-07-22",
+          "ref": "REF082",
+          "currency": "DKK",
+          "amount": "-2000",
+          "marker": "DBIT",
+          "memo": "VAT"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "20050",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-07-21,2026-07-21,\"REF081\",DKK,22050,220.50,\"Copenhagen collection\"\r\n2026-07-22,2026-07-22,\"REF082\",DKK,-2000,-20.00,\"VAT\"\r\n"
+    },
+    {
+      "id": "09",
+      "file": "camt053/clearing.xml",
+      "title": "Clearing reserve",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "PLN",
+      "opening": "10500",
+      "closing": "-1499",
+      "balanceCurrencies": [
+        "PLN",
+        "PLN"
+      ],
+      "rows": [
+        {
+          "date": "2026-02-12",
+          "booked": "2026-02-12",
+          "ref": "REF091",
+          "currency": "PLN",
+          "amount": "-12000",
+          "marker": "DBIT",
+          "memo": "Clearing debit"
+        },
+        {
+          "date": "2026-02-13",
+          "booked": "2026-02-13",
+          "ref": "REF092",
+          "currency": "PLN",
+          "amount": "1",
+          "marker": "CRDT",
+          "memo": "Rounding credit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-11999",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-02-12,2026-02-12,\"REF091\",PLN,-12000,-120.00,\"Clearing debit\"\r\n2026-02-13,2026-02-13,\"REF092\",PLN,1,0.01,\"Rounding credit\"\r\n"
+    },
+    {
+      "id": "10",
+      "file": "camt053/treasury.xml",
+      "title": "Treasury transfer",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "USD",
+      "opening": "9007199254740993",
+      "closing": "9007199254741005",
+      "balanceCurrencies": [
+        "USD",
+        "USD"
+      ],
+      "rows": [
+        {
+          "date": "2026-12-02",
+          "booked": "2026-12-02",
+          "ref": "REF101",
+          "currency": "USD",
+          "amount": "13",
+          "marker": "CRDT",
+          "memo": "Interest"
+        },
+        {
+          "date": "2026-12-03",
+          "booked": "2026-12-03",
+          "ref": "REF102",
+          "currency": "USD",
+          "amount": "-1",
+          "marker": "DBIT",
+          "memo": "Correction"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "12",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-12-02,2026-12-02,\"REF101\",USD,13,0.13,\"Interest\"\r\n2026-12-03,2026-12-03,\"REF102\",USD,-1,-0.01,\"Correction\"\r\n"
+    },
+    {
+      "id": "11",
+      "file": "qif/travel.qif",
+      "title": "Travel expenses",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "EUR",
+      "opening": "55500",
+      "closing": "51525",
+      "rows": [
+        {
+          "date": "2026-10-01",
+          "ref": "REF111",
+          "amount": "-1200",
+          "currency": "EUR",
+          "memo": "Metro, West"
+        },
+        {
+          "date": "2026-10-02",
+          "ref": "REF112",
+          "amount": "-2780",
+          "currency": "EUR",
+          "memo": "Night train"
+        },
+        {
+          "date": "2026-10-03",
+          "ref": "REF113",
+          "amount": "5",
+          "currency": "EUR",
+          "memo": "Fare credit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-3975",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-10-01,,\"REF111\",EUR,-1200,-12.00,\"Metro, West\"\r\n2026-10-02,,\"REF112\",EUR,-2780,-27.80,\"Night train\"\r\n2026-10-03,,\"REF113\",EUR,5,0.05,\"Fare credit\"\r\n"
+    },
+    {
+      "id": "12",
+      "file": "qif/consulting.qif",
+      "title": "Consulting income",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "USD",
+      "opening": "0",
+      "closing": "123499",
+      "rows": [
+        {
+          "date": "2026-11-02",
+          "ref": "REF121",
+          "amount": "123500",
+          "currency": "USD",
+          "memo": "Consulting \"A\""
+        },
+        {
+          "date": "2026-11-04",
+          "ref": "REF122",
+          "amount": "-1",
+          "currency": "USD",
+          "memo": "Test settlement"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "123499",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-11-02,,\"REF121\",USD,123500,1235.00,\"Consulting \"\"A\"\"\"\r\n2026-11-04,,\"REF122\",USD,-1,-0.01,\"Test settlement\"\r\n"
+    },
+    {
+      "id": "13",
+      "file": "qif/dues.qif",
+      "title": "Membership dues",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "CHF",
+      "opening": "-100",
+      "closing": "-1099",
+      "rows": [
+        {
+          "date": "2026-04-02",
+          "ref": "REF131",
+          "amount": "-900",
+          "currency": "CHF",
+          "memo": "Trade group"
+        },
+        {
+          "date": "2026-04-02",
+          "ref": "REF132",
+          "amount": "-99",
+          "currency": "CHF",
+          "memo": "Post"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-999",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-02,,\"REF131\",CHF,-900,-9.00,\"Trade group\"\r\n2026-04-02,,\"REF132\",CHF,-99,-0.99,\"Post\"\r\n"
+    },
+    {
+      "id": "14",
+      "file": "qif/leap.qif",
+      "title": "Leap day receipts",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "NOK",
+      "opening": "7500",
+      "closing": "12750",
+      "rows": [
+        {
+          "date": "2024-02-28",
+          "ref": "REF141",
+          "amount": "5000",
+          "currency": "NOK",
+          "memo": "Oslo receipt"
+        },
+        {
+          "date": "2024-02-29",
+          "ref": "REF142",
+          "amount": "251",
+          "currency": "NOK",
+          "memo": "Rebate"
+        },
+        {
+          "date": "2024-03-01",
+          "ref": "REF143",
+          "amount": "-1",
+          "currency": "NOK",
+          "memo": "Adjustment"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "5250",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2024-02-28,,\"REF141\",NOK,5000,50.00,\"Oslo receipt\"\r\n2024-02-29,,\"REF142\",NOK,251,2.51,\"Rebate\"\r\n2024-03-01,,\"REF143\",NOK,-1,-0.01,\"Adjustment\"\r\n"
+    },
+    {
+      "id": "15",
+      "file": "qif/escrow.qif",
+      "title": "Escrow release",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "GBP",
+      "opening": "700",
+      "closing": "0",
+      "rows": [
+        {
+          "date": "2026-07-15",
+          "ref": "REF151",
+          "amount": "11000",
+          "currency": "GBP",
+          "memo": "Escrow"
+        },
+        {
+          "date": "2026-07-16",
+          "ref": "REF152",
+          "amount": "-11700",
+          "currency": "GBP",
+          "memo": "Final payout"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-700",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-07-15,,\"REF151\",GBP,11000,110.00,\"Escrow\"\r\n2026-07-16,,\"REF152\",GBP,-11700,-117.00,\"Final payout\"\r\n"
+    },
+    {
+      "id": "16",
+      "file": "iif/invoice.iif",
+      "title": "Split invoice",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "EUR",
+      "opening": "22200",
+      "closing": "32700",
+      "rows": [
+        {
+          "date": "2026-03-02",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "12000",
+          "ref": "REF161",
+          "memo": "Invoice 14",
+          "currency": "EUR",
+          "splits": [
+            "-10000",
+            "-2000"
+          ]
+        },
+        {
+          "date": "2026-03-03",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1500",
+          "ref": "REF162",
+          "memo": "Bank charges",
+          "currency": "EUR",
+          "splits": [
+            "1500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "10500",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-03-02,,\"REF161\",EUR,12000,120.00,\"Invoice 14\"\r\n2026-03-03,,\"REF162\",EUR,-1500,-15.00,\"Bank charges\"\r\n"
+    },
+    {
+      "id": "17",
+      "file": "iif/factoring.iif",
+      "title": "Factoring fees",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "GBP",
+      "opening": "80000",
+      "closing": "66500",
+      "rows": [
+        {
+          "date": "2026-01-02",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-15000",
+          "ref": "REF171",
+          "memo": "Finance fee",
+          "currency": "GBP",
+          "splits": [
+            "12000",
+            "3000"
+          ]
+        },
+        {
+          "date": "2026-01-03",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "1500",
+          "ref": "REF172",
+          "memo": "Discount",
+          "currency": "GBP",
+          "splits": [
+            "-1500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-13500",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-01-02,,\"REF171\",GBP,-15000,-150.00,\"Finance fee\"\r\n2026-01-03,,\"REF172\",GBP,1500,15.00,\"Discount\"\r\n"
+    },
+    {
+      "id": "18",
+      "file": "iif/goods.iif",
+      "title": "Goods in transit",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "USD",
+      "opening": "500",
+      "closing": "-7501",
+      "rows": [
+        {
+          "date": "2026-04-06",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-8000",
+          "ref": "REF181",
+          "memo": "Inbound crates",
+          "currency": "USD",
+          "splits": [
+            "6000",
+            "2000"
+          ]
+        },
+        {
+          "date": "2026-04-07",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1",
+          "ref": "REF182",
+          "memo": "Rounding",
+          "currency": "USD",
+          "splits": [
+            "1"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-8001",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-06,,\"REF181\",USD,-8000,-80.00,\"Inbound crates\"\r\n2026-04-07,,\"REF182\",USD,-1,-0.01,\"Rounding\"\r\n"
+    },
+    {
+      "id": "19",
+      "file": "iif/duty.iif",
+      "title": "Import duties",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "CAD",
+      "opening": "110050",
+      "closing": "10000",
+      "rows": [
+        {
+          "date": "2026-02-11",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-100000",
+          "ref": "REF191",
+          "memo": "Duties",
+          "currency": "CAD",
+          "splits": [
+            "75000",
+            "25000"
+          ]
+        },
+        {
+          "date": "2026-02-12",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-50",
+          "ref": "REF192",
+          "memo": "Broker fee",
+          "currency": "CAD",
+          "splits": [
+            "50"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-100050",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-02-11,,\"REF191\",CAD,-100000,-1000.00,\"Duties\"\r\n2026-02-12,,\"REF192\",CAD,-50,-0.50,\"Broker fee\"\r\n"
+    },
+    {
+      "id": "20",
+      "file": "iif/merchant.iif",
+      "title": "Merchant payout",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "SEK",
+      "opening": "0",
+      "closing": "30000",
+      "rows": [
+        {
+          "date": "2026-05-18",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "20000",
+          "ref": "REF201",
+          "memo": "Card proceeds",
+          "currency": "SEK",
+          "splits": [
+            "-20000"
+          ]
+        },
+        {
+          "date": "2026-05-19",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "10500",
+          "ref": "REF202",
+          "memo": "Platform payout",
+          "currency": "SEK",
+          "splits": [
+            "-9500",
+            "-1000"
+          ]
+        },
+        {
+          "date": "2026-05-20",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-500",
+          "ref": "REF203",
+          "memo": "Processing",
+          "currency": "SEK",
+          "splits": [
+            "500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "30000",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-05-18,,\"REF201\",SEK,20000,200.00,\"Card proceeds\"\r\n2026-05-19,,\"REF202\",SEK,10500,105.00,\"Platform payout\"\r\n2026-05-20,,\"REF203\",SEK,-500,-5.00,\"Processing\"\r\n"
+    },
+    {
+      "id": "21",
+      "file": "faults/cent.mt940",
+      "title": "One cent drift",
+      "group": "Faults",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "EUR",
+      "opening": "100000",
+      "closing": "115675",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2025-12-30",
+          "booked": "2025-12-30",
+          "ref": "REF011",
+          "bankRef": "BANK011",
+          "marker": "C",
+          "currency": "EUR",
+          "amount": "25000",
+          "memo": "SEPA credit"
+        },
+        {
+          "date": "2025-12-31",
+          "booked": "2026-01-01",
+          "ref": "REF012",
+          "bankRef": "BANK012",
+          "marker": "D",
+          "currency": "EUR",
+          "amount": "-9100",
+          "memo": "Port charges"
+        },
+        {
+          "date": "2026-01-01",
+          "booked": "2026-01-01",
+          "ref": "REF013",
+          "bankRef": "BANK013",
+          "marker": "RD",
+          "currency": "EUR",
+          "amount": "125",
+          "memo": "Fee reversal"
+        },
+        {
+          "date": "2026-01-02",
+          "booked": "2026-01-02",
+          "ref": "REF014",
+          "bankRef": "BANK014",
+          "marker": "RC",
+          "currency": "EUR",
+          "amount": "-351",
+          "memo": "Credit correction"
+        }
+      ],
+      "ok": false,
+      "error": "BALANCE",
+      "net": "15674",
+      "difference": "-1",
+      "csv": null
+    },
+    {
+      "id": "22",
+      "file": "faults/truncated.xml",
+      "title": "Broken XML",
+      "group": "Faults",
+      "parsed": false,
+      "ok": false,
+      "error": "XML",
+      "rows": [],
+      "csv": null
+    },
+    {
+      "id": "23",
+      "file": "faults/mixed.xml",
+      "title": "Mixed currencies",
+      "group": "Faults",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "GBP",
+      "opening": "920000",
+      "closing": "619985",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-06-01",
+          "booked": "2026-06-01",
+          "ref": "REF071",
+          "currency": "GBP",
+          "amount": "-120000",
+          "marker": "DBIT",
+          "memo": "Payroll A"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF072",
+          "currency": "USD",
+          "amount": "-180000",
+          "marker": "DBIT",
+          "memo": "Payroll B"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF073",
+          "currency": "GBP",
+          "amount": "-15",
+          "marker": "DBIT",
+          "memo": "Batch fee"
+        }
+      ],
+      "ok": false,
+      "error": "CURRENCY",
+      "net": null,
+      "difference": null,
+      "csv": null
+    },
+    {
+      "id": "24",
+      "file": "faults/duplicate.qif",
+      "title": "Repeated reference",
+      "group": "Faults",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "EUR",
+      "opening": "55500",
+      "closing": "51525",
+      "rows": [
+        {
+          "date": "2026-10-01",
+          "ref": "REF111",
+          "amount": "-1200",
+          "currency": "EUR",
+          "memo": "Metro, West"
+        },
+        {
+          "date": "2026-10-02",
+          "ref": "REF111",
+          "amount": "-2780",
+          "currency": "EUR",
+          "memo": "Night train"
+        },
+        {
+          "date": "2026-10-03",
+          "ref": "REF113",
+          "amount": "5",
+          "currency": "EUR",
+          "memo": "Fare credit"
+        }
+      ],
+      "ok": false,
+      "error": "DUPLICATE",
+      "net": "-3975",
+      "difference": "0",
+      "csv": null
+    },
+    {
+      "id": "25",
+      "file": "faults/split.iif",
+      "title": "Unbalanced split",
+      "group": "Faults",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "EUR",
+      "opening": "22200",
+      "closing": "32700",
+      "rows": [
+        {
+          "date": "2026-03-02",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "12000",
+          "ref": "REF161",
+          "memo": "Invoice 14",
+          "currency": "EUR",
+          "splits": [
+            "-10000",
+            "-1999"
+          ]
+        },
+        {
+          "date": "2026-03-03",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1500",
+          "ref": "REF162",
+          "memo": "Bank charges",
+          "currency": "EUR",
+          "splits": [
+            "1500"
+          ]
+        }
+      ],
+      "ok": false,
+      "error": "SPLIT",
+      "net": "10500",
+      "difference": "0",
+      "csv": null
+    }
+  ]
+}

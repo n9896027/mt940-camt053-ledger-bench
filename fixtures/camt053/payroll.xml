@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-07</MsgId><CreDtTm>2026-06-02T18:00:00Z</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>STMT-07</Id><CreDtTm>2026-06-02T18:00:00Z</CreDtTm>
+      <Acct><Id><Othr><Id>DEMO-07</Id></Othr></Id><Ccy>GBP</Ccy></Acct>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="GBP">9200.00</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-06-01</Dt></Dt>
+      </Bal>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="GBP">6199.85</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-06-02</Dt></Dt>
+      </Bal>
+      <Ntry>
+        <NtryRef>REF071</NtryRef>
+        <Amt Ccy="GBP">1200.00</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-06-01</Dt></BookgDt><ValDt><Dt>2026-06-01</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Payroll A</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <NtryRef>REF072</NtryRef>
+        <Amt Ccy="GBP">1800.00</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-06-02</Dt></BookgDt><ValDt><Dt>2026-06-02</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Payroll B</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <NtryRef>REF073</NtryRef>
+        <Amt Ccy="GBP">0.15</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-06-02</Dt></BookgDt><ValDt><Dt>2026-06-02</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Batch fee</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

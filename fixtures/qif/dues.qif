@@ -1,0 +1,16 @@
+!Account
+NDemo 13
+TBank
+DControl CHF -1.00 -10.99
+^
+!Type:Bank
+D04/02/2026
+T-9.0
+NREF131
+PTrade group
+^
+D04/02/2026
+T-0.99
+NREF132
+PPost
+^

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Ledger Bench · Statement checks</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4l-4 4m14-4v16l4-4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#074f49"/><path fill="#b7f2d9" d="M8 10h20l-4 4H8zm0 6h14l-4 4H8zm0 6h8l-4 4H8z"/></svg>Ledger Bench</div>
+  <span class="local"><svg><use href="#lock"/></svg>Offline report</span>
+  <button id="guide"><svg><use href="#terminal"/></svg>CLI guide</button>
+</div></header>
+<main class="wrap">
+  <h1>Statement checks</h1>
+  <section id="metrics" class="panel" aria-label="Benchmark results"></section>
+  <div class="workspace">
+    <section id="library" class="panel">
+      <div class="row libraryHead"><h2>Samples <span id="count"></span></h2>
+        <label><svg><use href="#sort"/></svg><select aria-label="Sort samples" id="order">
+          <option value="id">Sample ID</option><option value="title">Name A–Z</option>
+          <option value="rows">Most entries</option><option value="blocked">Blocked first</option>
+        </select></label></div>
+      <nav aria-label="Filter samples" id="filters"></nav>
+      <div id="list" aria-label="Statements"></div>
+    </section>
+    <section class="panel" id="details" tabindex="-1" aria-label="Sample detail"></section>
+  </div>
+  <footer>Synthetic statements only <span>·</span> All amounts use integer cents <span>·</span> No bank connection</footer>
+</main>
+<dialog aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">Command line</h2><button id="close">Close</button></div>
+<p>From the repository root, use Node.js to inspect the selected sample. No installation required.</p>
+<div id="commands"></div><p>CSV export requires all checks to pass and a new output path.</p></dialog>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%JS%%</script>
+</body>
+</html>

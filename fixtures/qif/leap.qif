@@ -1,0 +1,21 @@
+!Account
+NDemo 14
+TBank
+DControl NOK 75.00 127.50
+^
+!Type:Bank
+D02/28/2024
+T50
+NREF141
+POslo receipt
+^
+D02/29/2024
+T2.51
+NREF142
+PRebate
+^
+D03/01/2024
+T-0.01
+NREF143
+PAdjustment
+^

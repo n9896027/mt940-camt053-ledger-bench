@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-10</MsgId><CreDtTm>2026-12-03T18:00:00Z</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>STMT-10</Id><CreDtTm>2026-12-03T18:00:00Z</CreDtTm>
+      <Acct><Id><Othr><Id>DEMO-10</Id></Othr></Id><Ccy>USD</Ccy></Acct>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="USD">90071992547409.93</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-12-02</Dt></Dt>
+      </Bal>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="USD">90071992547410.05</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-12-03</Dt></Dt>
+      </Bal>
+      <Ntry>
+        <NtryRef>REF101</NtryRef>
+        <Amt Ccy="USD">0.13</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-02</Dt></BookgDt><ValDt><Dt>2026-12-02</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Interest</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <NtryRef>REF102</NtryRef>
+        <Amt Ccy="USD">0.01</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-03</Dt></BookgDt><ValDt><Dt>2026-12-03</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Correction</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Ledger Bench · Statement checks</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142e31;--sub:#52676a;--line:#dce5e3;--teal:#006d5f;--mint:#e4f5ed;--accent:#be581d;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f4f7f5;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1256px,92%);margin:auto}
+button,select,a{color:inherit;font:inherit;cursor:pointer;min-height:44px;min-width:44px;border:0;background:none;font-weight:550;font-size:14px}
+button,a,.row,.bar,.brand,.local,label,.status,nav,.tabs{display:flex;align-items:center}
+button,a,.local,label,.status{gap:7px;justify-content:center}
+button:hover,select:hover,a:hover{background:#eef4f2}
+:focus-visible{outline:3px solid #1579b5;outline-offset:-3px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.defs{position:absolute;width:0;height:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar{height:72px;gap:24px}
+.brand{font-size:21px;letter-spacing:-.9px;font-weight:720;gap:10px;margin-right:auto}
+.brand svg{width:35px;height:35px;stroke:none}
+.local{font-size:13px;color:var(--sub)}
+.local svg{width:16px}
+#guide,#close{border:1px solid #cfdad7;border-radius:10px;padding:0 15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,38px);font-weight:660;letter-spacing:-1.6px;line-height:1.15;margin:32px 0 20px}
+h2{font-size:20px;font-weight:640;letter-spacing:-.6px}
+.panel,dialog{border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 3px 6px #10282504,0 1px 2px #10282504;min-width:0}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:21px 0;margin-bottom:22px}
+.metric{padding:0 28px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric h3{font-size:14px;font-weight:560;color:var(--sub)}
+.metric b{font-size:33px;font-weight:640;letter-spacing:-1.25px}
+.row{justify-content:space-between;gap:10px}
+.metric small{font:13px var(--mono);color:var(--sub)}
+.ticks{display:flex;gap:4px;height:8px;margin-top:8px}
+.ticks i{flex:1;background:#14806b;border-radius:2px}
+.ticks .miss{background:#d7e2de}
+.metric:last-child i{background:#275d70}
+.workspace{display:grid;grid-template-columns: minmax(430px, 42fr) minmax(0,58fr);gap:22px;align-items:start}
+#library{overflow:hidden}
+.libraryHead{padding:13px 18px 5px 22px}
+#count{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:#eff3f1;color:var(--sub);letter-spacing:0;vertical-align:2px}
+label{position:relative}
+label svg{position:absolute;left:5px;width:16px;pointer-events:none}
+select{appearance:none;padding:0 8px 0 27px;border-radius:6px;font-size:13px}
+nav{padding:0 15px 10px;gap:2px}
+nav button{flex:1;padding:0 9px;border-radius:9px;color:var(--sub);font-size:13px}
+nav [aria-pressed=true]{background:#114c47;color:white}
+#list{overflow-y:auto;max-height:454px;border-top:1px solid var(--line);scrollbar-width:thin}
+.sample{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto 15px;text-align:left;padding:14px 19px;gap:12px;min-height:75px}
+.sample+.sample{border-top:1px solid #e7eeeb}
+.sample[aria-current=true]{background:#e8f6f0;box-shadow:inset 4px 0 var(--teal)}
+.index{font:13px var(--mono);background:#f3f6f5;border:1px solid var(--line);padding:7px 0;border-radius:9px;text-align:center;color:var(--sub)}
+[aria-current=true] .index{background:white;border-color:#b9ddd1;color:var(--teal)}
+.sample strong{font-size:15px;font-weight:610;letter-spacing:-.2px}
+.sample small,.filename{display:block;color:var(--sub);font-size:12px;font-weight:400;margin-top:3px}
+.sample>svg{width:15px;color:#6f8581}
+.status{color:var(--teal);font-size:12px;font-weight:570;white-space:nowrap;gap:4px}
+.status svg{width:16px;height:16px}
+.fail{color:#a24313}
+#details{padding:22px;scroll-margin-top:12px}
+#details:focus{outline:none}
+#details .status{padding:6px 10px;border-radius:24px;background:var(--mint)}
+#details .fail{background:#fff1e6}
+.filename{font:12px var(--mono);overflow-wrap:anywhere}
+.balance{margin-top:18px;background:#0b403f;color:white;border-radius:13px;padding:18px 20px}
+.balance small{display:block;font-size:12px;color:#b8dcd2}
+.balance b{font-size:27px;letter-spacing:-.85px;font-weight:560;overflow-wrap:anywhere}
+.balance svg{width:42%;height:60px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #32605e;margin-top:14px;padding-top:12px;gap:10px;font-size:15px;overflow-wrap:anywhere}
+.stats div:last-child{color:#adf3cd}
+.stats div.warn{color:#ffc198}
+.tabs{margin-top:14px;gap:16px;border-bottom:1px solid var(--line)}
+.tabs button{padding:0 2px;border-bottom:3px solid transparent;color:var(--sub);min-height:48px}
+.tabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.tabs a{margin-left:auto;color:var(--teal);text-decoration:none;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 4px;border-bottom:1px solid #e7eeeb}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font:600 14px var(--mono);overflow-wrap:anywhere}
+td small{display:block;color:var(--sub);font:11px var(--mono);margin-top:2px}
+td:nth-child(2){width:45%;overflow-wrap:anywhere}
+tr:last-child td{border:0}
+.credit{color:var(--teal)}
+.notice{padding:15px;background:#fff4ea;border-radius:10px;color:#81390c;font-size:14px;margin-top:15px}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 var(--mono)}
+pre{padding:12px;border-radius:10px;background:#f2f6f4}
+.back{display:none}
+footer{text-align:center;font-size:12px;padding:22px 0 32px;color:var(--sub)}
+footer span{margin:0 7px}
+dialog{max-width:min(590px,92vw);padding:24px;color:var(--ink)}
+dialog::backdrop{background:#07292565}
+dialog p{font-size:14px;margin-top:15px;color:var(--sub)}
+@media(max-width:1050px){
+ .wrap{width:95%}.workspace{grid-template-columns:390px minmax(0,1fr);gap:14px}
+ .sample{gap:8px;padding:12px}.metric{padding:0 18px}#details{padding:16px}
+}
+@media(max-width:900px){
+ .wrap{width:min(650px,94%)}.workspace{grid-template-columns:minmax(0,1fr)}
+ #list{max-height:290px}.back{display:flex;margin:10px auto 0;color:var(--teal)}
+ .metric .row{display:block}.metric small{display:block}.metric b{font-size:26px}
+ .metric{padding:0 13px}.metric h3{font-size:13px}.ticks{gap:1px}
+}
+@media(max-width:595px){
+ .local,.wide{display:none}.bar{height:62px;gap:4px}.brand{font-size:18px;gap:8px}.brand svg{width:30px}
+ #guide{font-size:13px;padding:0 10px}
+ h1{margin:22px 0 14px;font-size:28px;letter-spacing:-1px}h2{font-size:17px}
+ #metrics{padding:14px 0;margin-bottom:14px}.metric{padding:0 9px}.metric small{font-size:11px}.metric h3{font-size:12px}
+ .ticks{height:6px}.ticks i{border-radius:1px}
+ .panel{border-radius:14px}.libraryHead{padding:6px 10px 4px 14px}nav{padding:0 6px 7px;gap:0}
+ nav button{padding:0 4px;font-size:12px;letter-spacing:-.2px}
+ #list{max-height:252px}.sample{grid-template-columns:27px minmax(0,1fr) auto 12px;gap:7px;padding:12px 10px;min-height:68px}
+ .sample strong{font-size:14px}.index{font-size:11px}.sample small{font-size:11px}.status{font-size:11px}
+ #details{padding:14px}#details .status{padding:5px 7px}
+ .filename{font-size:11px}.balance{padding:14px;margin-top:12px}.balance b{font-size:21px}
+ .balance svg{width:33%;height:46px}.stats{font-size:13px;gap:6px}.balance small{font-size:11px}
+ .tabs{gap:10px;margin-top:7px}.tabs button{font-size:13px}
+ td,th{padding:10px 2px;font-size:11px}td:last-child{font-size:12px}
+ td:nth-child(2){width:41%}td small{font-size:10px}
+ footer{padding:18px 14px}dialog{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4l-4 4m14-4v16l4-4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#074f49"/><path fill="#b7f2d9" d="M8 10h20l-4 4H8zm0 6h14l-4 4H8zm0 6h8l-4 4H8z"/></svg>Ledger Bench</div>
+  <span class="local"><svg><use href="#lock"/></svg>Offline report</span>
+  <button id="guide"><svg><use href="#terminal"/></svg>CLI guide</button>
+</div></header>
+<main class="wrap">
+  <h1>Statement checks</h1>
+  <section id="metrics" class="panel" aria-label="Benchmark results"></section>
+  <div class="workspace">
+    <section id="library" class="panel">
+      <div class="row libraryHead"><h2>Samples <span id="count"></span></h2>
+        <label><svg><use href="#sort"/></svg><select aria-label="Sort samples" id="order">
+          <option value="id">Sample ID</option><option value="title">Name A–Z</option>
+          <option value="rows">Most entries</option><option value="blocked">Blocked first</option>
+        </select></label></div>
+      <nav aria-label="Filter samples" id="filters"></nav>
+      <div id="list" aria-label="Statements"></div>
+    </section>
+    <section class="panel" id="details" tabindex="-1" aria-label="Sample detail"></section>
+  </div>
+  <footer>Synthetic statements only <span>·</span> All amounts use integer cents <span>·</span> No bank connection</footer>
+</main>
+<dialog aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">Command line</h2><button id="close">Close</button></div>
+<p>From the repository root, use Node.js to inspect the selected sample. No installation required.</p>
+<div id="commands"></div><p>CSV export requires all checks to pass and a new output path.</p></dialog>
+<script id="data" type="application/json">{
+  "summary": {
+    "total": 25,
+    "parsed": 24,
+    "normal": 20,
+    "reconciled": 20,
+    "exported": 20,
+    "faults": 5,
+    "blocked": 5
+  },
+  "samples": [
+    {
+      "id": "01",
+      "file": "mt940/year-turn.mt940",
+      "title": "Year-end reversals",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "EUR",
+      "opening": "100000",
+      "closing": "115674",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2025-12-30",
+          "booked": "2025-12-30",
+          "ref": "REF011",
+          "bankRef": "BANK011",
+          "marker": "C",
+          "currency": "EUR",
+          "amount": "25000",
+          "memo": "SEPA credit"
+        },
+        {
+          "date": "2025-12-31",
+          "booked": "2026-01-01",
+          "ref": "REF012",
+          "bankRef": "BANK012",
+          "marker": "D",
+          "currency": "EUR",
+          "amount": "-9100",
+          "memo": "Port charges"
+        },
+        {
+          "date": "2026-01-01",
+          "booked": "2026-01-01",
+          "ref": "REF013",
+          "bankRef": "BANK013",
+          "marker": "RD",
+          "currency": "EUR",
+          "amount": "125",
+          "memo": "Fee reversal"
+        },
+        {
+          "date": "2026-01-02",
+          "booked": "2026-01-02",
+          "ref": "REF014",
+          "bankRef": "BANK014",
+          "marker": "RC",
+          "currency": "EUR",
+          "amount": "-351",
+          "memo": "Credit correction"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "15674",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2025-12-30,2025-12-30,\"REF011\",EUR,25000,250.00,\"SEPA credit\"\r\n2025-12-31,2026-01-01,\"REF012\",EUR,-9100,-91.00,\"Port charges\"\r\n2026-01-01,2026-01-01,\"REF013\",EUR,125,1.25,\"Fee reversal\"\r\n2026-01-02,2026-01-02,\"REF014\",EUR,-351,-3.51,\"Credit correction\"\r\n"
+    },
+    {
+      "id": "02",
+      "file": "mt940/freight.mt940",
+      "title": "Freight settlement",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "GBP",
+      "opening": "240050",
+      "closing": "40015",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-04-07",
+          "booked": "2026-04-07",
+          "ref": "REF021",
+          "bankRef": "BANK021",
+          "marker": "D",
+          "currency": "GBP",
+          "amount": "-199999",
+          "memo": "Rail freight"
+        },
+        {
+          "date": "2026-04-09",
+          "booked": "2026-04-09",
+          "ref": "REF022",
+          "bankRef": "BANK022",
+          "marker": "D",
+          "currency": "GBP",
+          "amount": "-36",
+          "memo": "Handling fee"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-200035",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-07,2026-04-07,\"REF021\",GBP,-199999,-1999.99,\"Rail freight\"\r\n2026-04-09,2026-04-09,\"REF022\",GBP,-36,-0.36,\"Handling fee\"\r\n"
+    },
+    {
+      "id": "03",
+      "file": "mt940/overdraft.mt940",
+      "title": "Overdraft recovery",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "CHF",
+      "opening": "-7005",
+      "closing": "2550",
+      "balanceCurrencies": [
+        "CHF",
+        "CHF"
+      ],
+      "rows": [
+        {
+          "date": "2026-08-10",
+          "booked": "2026-08-10",
+          "ref": "REF031",
+          "bankRef": "BANK031",
+          "marker": "C",
+          "currency": "CHF",
+          "amount": "10000",
+          "memo": "Zurich transfer"
+        },
+        {
+          "date": "2026-08-11",
+          "booked": "2026-08-11",
+          "ref": "REF032",
+          "bankRef": "BANK032",
+          "marker": "D",
+          "currency": "CHF",
+          "amount": "-500",
+          "memo": "Custody"
+        },
+        {
+          "date": "2026-08-12",
+          "booked": "2026-08-12",
+          "ref": "REF033",
+          "bankRef": "BANK033",
+          "marker": "RD",
+          "currency": "CHF",
+          "amount": "55",
+          "memo": "Refund"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "9555",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-08-10,2026-08-10,\"REF031\",CHF,10000,100.00,\"Zurich transfer\"\r\n2026-08-11,2026-08-11,\"REF032\",CHF,-500,-5.00,\"Custody\"\r\n2026-08-12,2026-08-12,\"REF033\",CHF,55,0.55,\"Refund\"\r\n"
+    },
+    {
+      "id": "04",
+      "file": "mt940/refund.mt940",
+      "title": "Refund recall",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "USD",
+      "opening": "30250",
+      "closing": "-21305",
+      "balanceCurrencies": [
+        "USD",
+        "USD"
+      ],
+      "rows": [
+        {
+          "date": "2026-09-01",
+          "booked": "2026-09-01",
+          "ref": "REF041",
+          "bankRef": "BANK041",
+          "marker": "D",
+          "currency": "USD",
+          "amount": "-50555",
+          "memo": "Customs duty"
+        },
+        {
+          "date": "2026-09-02",
+          "booked": "2026-09-02",
+          "ref": "REF042",
+          "bankRef": "BANK042",
+          "marker": "C",
+          "currency": "USD",
+          "amount": "1000",
+          "memo": "Tax refund"
+        },
+        {
+          "date": "2026-09-04",
+          "booked": "2026-09-04",
+          "ref": "REF043",
+          "bankRef": "BANK043",
+          "marker": "RC",
+          "currency": "USD",
+          "amount": "-2000",
+          "memo": "Recall"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-51555",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-09-01,2026-09-01,\"REF041\",USD,-50555,-505.55,\"Customs duty\"\r\n2026-09-02,2026-09-02,\"REF042\",USD,1000,10.00,\"Tax refund\"\r\n2026-09-04,2026-09-04,\"REF043\",USD,-2000,-20.00,\"Recall\"\r\n"
+    },
+    {
+      "id": "05",
+      "file": "mt940/sweep.mt940",
+      "title": "Zero balance sweep",
+      "group": "MT940",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "SEK",
+      "opening": "11200",
+      "closing": "0",
+      "balanceCurrencies": [
+        "SEK",
+        "SEK"
+      ],
+      "rows": [
+        {
+          "date": "2026-03-12",
+          "booked": "2026-03-12",
+          "ref": "REF051",
+          "bankRef": "BANK051",
+          "marker": "C",
+          "currency": "SEK",
+          "amount": "800",
+          "memo": "Settlement"
+        },
+        {
+          "date": "2026-03-13",
+          "booked": "2026-03-13",
+          "ref": "REF052",
+          "bankRef": "BANK052",
+          "marker": "D",
+          "currency": "SEK",
+          "amount": "-12000",
+          "memo": "Treasury sweep"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-11200",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-03-12,2026-03-12,\"REF051\",SEK,800,8.00,\"Settlement\"\r\n2026-03-13,2026-03-13,\"REF052\",SEK,-12000,-120.00,\"Treasury sweep\"\r\n"
+    },
+    {
+      "id": "06",
+      "file": "camt053/sepa.xml",
+      "title": "SEPA collections",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "EUR",
+      "opening": "50000",
+      "closing": "70199",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2026-05-04",
+          "booked": "2026-05-04",
+          "ref": "REF061",
+          "currency": "EUR",
+          "amount": "30000",
+          "marker": "CRDT",
+          "memo": "Parts & service"
+        },
+        {
+          "date": "2026-05-05",
+          "booked": "2026-05-05",
+          "ref": "REF062",
+          "currency": "EUR",
+          "amount": "-9801",
+          "marker": "DBIT",
+          "memo": "SEPA debit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "20199",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-05-04,2026-05-04,\"REF061\",EUR,30000,300.00,\"Parts & service\"\r\n2026-05-05,2026-05-05,\"REF062\",EUR,-9801,-98.01,\"SEPA debit\"\r\n"
+    },
+    {
+      "id": "07",
+      "file": "camt053/payroll.xml",
+      "title": "Payroll batch",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "GBP",
+      "opening": "920000",
+      "closing": "619985",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-06-01",
+          "booked": "2026-06-01",
+          "ref": "REF071",
+          "currency": "GBP",
+          "amount": "-120000",
+          "marker": "DBIT",
+          "memo": "Payroll A"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF072",
+          "currency": "GBP",
+          "amount": "-180000",
+          "marker": "DBIT",
+          "memo": "Payroll B"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF073",
+          "currency": "GBP",
+          "amount": "-15",
+          "marker": "DBIT",
+          "memo": "Batch fee"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-300015",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-06-01,2026-06-01,\"REF071\",GBP,-120000,-1200.00,\"Payroll A\"\r\n2026-06-02,2026-06-02,\"REF072\",GBP,-180000,-1800.00,\"Payroll B\"\r\n2026-06-02,2026-06-02,\"REF073\",GBP,-15,-0.15,\"Batch fee\"\r\n"
+    },
+    {
+      "id": "08",
+      "file": "camt053/collection.xml",
+      "title": "Collection credit",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "DKK",
+      "opening": "-9500",
+      "closing": "10550",
+      "balanceCurrencies": [
+        "DKK",
+        "DKK"
+      ],
+      "rows": [
+        {
+          "date": "2026-07-21",
+          "booked": "2026-07-21",
+          "ref": "REF081",
+          "currency": "DKK",
+          "amount": "22050",
+          "marker": "CRDT",
+          "memo": "Copenhagen collection"
+        },
+        {
+          "date": "2026-07-22",
+          "booked": "2026-07-22",
+          "ref": "REF082",
+          "currency": "DKK",
+          "amount": "-2000",
+          "marker": "DBIT",
+          "memo": "VAT"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "20050",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-07-21,2026-07-21,\"REF081\",DKK,22050,220.50,\"Copenhagen collection\"\r\n2026-07-22,2026-07-22,\"REF082\",DKK,-2000,-20.00,\"VAT\"\r\n"
+    },
+    {
+      "id": "09",
+      "file": "camt053/clearing.xml",
+      "title": "Clearing reserve",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "PLN",
+      "opening": "10500",
+      "closing": "-1499",
+      "balanceCurrencies": [
+        "PLN",
+        "PLN"
+      ],
+      "rows": [
+        {
+          "date": "2026-02-12",
+          "booked": "2026-02-12",
+          "ref": "REF091",
+          "currency": "PLN",
+          "amount": "-12000",
+          "marker": "DBIT",
+          "memo": "Clearing debit"
+        },
+        {
+          "date": "2026-02-13",
+          "booked": "2026-02-13",
+          "ref": "REF092",
+          "currency": "PLN",
+          "amount": "1",
+          "marker": "CRDT",
+          "memo": "Rounding credit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-11999",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-02-12,2026-02-12,\"REF091\",PLN,-12000,-120.00,\"Clearing debit\"\r\n2026-02-13,2026-02-13,\"REF092\",PLN,1,0.01,\"Rounding credit\"\r\n"
+    },
+    {
+      "id": "10",
+      "file": "camt053/treasury.xml",
+      "title": "Treasury transfer",
+      "group": "camt.053",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "USD",
+      "opening": "9007199254740993",
+      "closing": "9007199254741005",
+      "balanceCurrencies": [
+        "USD",
+        "USD"
+      ],
+      "rows": [
+        {
+          "date": "2026-12-02",
+          "booked": "2026-12-02",
+          "ref": "REF101",
+          "currency": "USD",
+          "amount": "13",
+          "marker": "CRDT",
+          "memo": "Interest"
+        },
+        {
+          "date": "2026-12-03",
+          "booked": "2026-12-03",
+          "ref": "REF102",
+          "currency": "USD",
+          "amount": "-1",
+          "marker": "DBIT",
+          "memo": "Correction"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "12",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-12-02,2026-12-02,\"REF101\",USD,13,0.13,\"Interest\"\r\n2026-12-03,2026-12-03,\"REF102\",USD,-1,-0.01,\"Correction\"\r\n"
+    },
+    {
+      "id": "11",
+      "file": "qif/travel.qif",
+      "title": "Travel expenses",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "EUR",
+      "opening": "55500",
+      "closing": "51525",
+      "rows": [
+        {
+          "date": "2026-10-01",
+          "ref": "REF111",
+          "amount": "-1200",
+          "currency": "EUR",
+          "memo": "Metro, West"
+        },
+        {
+          "date": "2026-10-02",
+          "ref": "REF112",
+          "amount": "-2780",
+          "currency": "EUR",
+          "memo": "Night train"
+        },
+        {
+          "date": "2026-10-03",
+          "ref": "REF113",
+          "amount": "5",
+          "currency": "EUR",
+          "memo": "Fare credit"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-3975",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-10-01,,\"REF111\",EUR,-1200,-12.00,\"Metro, West\"\r\n2026-10-02,,\"REF112\",EUR,-2780,-27.80,\"Night train\"\r\n2026-10-03,,\"REF113\",EUR,5,0.05,\"Fare credit\"\r\n"
+    },
+    {
+      "id": "12",
+      "file": "qif/consulting.qif",
+      "title": "Consulting income",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "USD",
+      "opening": "0",
+      "closing": "123499",
+      "rows": [
+        {
+          "date": "2026-11-02",
+          "ref": "REF121",
+          "amount": "123500",
+          "currency": "USD",
+          "memo": "Consulting \"A\""
+        },
+        {
+          "date": "2026-11-04",
+          "ref": "REF122",
+          "amount": "-1",
+          "currency": "USD",
+          "memo": "Test settlement"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "123499",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-11-02,,\"REF121\",USD,123500,1235.00,\"Consulting \"\"A\"\"\"\r\n2026-11-04,,\"REF122\",USD,-1,-0.01,\"Test settlement\"\r\n"
+    },
+    {
+      "id": "13",
+      "file": "qif/dues.qif",
+      "title": "Membership dues",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "CHF",
+      "opening": "-100",
+      "closing": "-1099",
+      "rows": [
+        {
+          "date": "2026-04-02",
+          "ref": "REF131",
+          "amount": "-900",
+          "currency": "CHF",
+          "memo": "Trade group"
+        },
+        {
+          "date": "2026-04-02",
+          "ref": "REF132",
+          "amount": "-99",
+          "currency": "CHF",
+          "memo": "Post"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-999",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-02,,\"REF131\",CHF,-900,-9.00,\"Trade group\"\r\n2026-04-02,,\"REF132\",CHF,-99,-0.99,\"Post\"\r\n"
+    },
+    {
+      "id": "14",
+      "file": "qif/leap.qif",
+      "title": "Leap day receipts",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "NOK",
+      "opening": "7500",
+      "closing": "12750",
+      "rows": [
+        {
+          "date": "2024-02-28",
+          "ref": "REF141",
+          "amount": "5000",
+          "currency": "NOK",
+          "memo": "Oslo receipt"
+        },
+        {
+          "date": "2024-02-29",
+          "ref": "REF142",
+          "amount": "251",
+          "currency": "NOK",
+          "memo": "Rebate"
+        },
+        {
+          "date": "2024-03-01",
+          "ref": "REF143",
+          "amount": "-1",
+          "currency": "NOK",
+          "memo": "Adjustment"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "5250",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2024-02-28,,\"REF141\",NOK,5000,50.00,\"Oslo receipt\"\r\n2024-02-29,,\"REF142\",NOK,251,2.51,\"Rebate\"\r\n2024-03-01,,\"REF143\",NOK,-1,-0.01,\"Adjustment\"\r\n"
+    },
+    {
+      "id": "15",
+      "file": "qif/escrow.qif",
+      "title": "Escrow release",
+      "group": "QIF",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "GBP",
+      "opening": "700",
+      "closing": "0",
+      "rows": [
+        {
+          "date": "2026-07-15",
+          "ref": "REF151",
+          "amount": "11000",
+          "currency": "GBP",
+          "memo": "Escrow"
+        },
+        {
+          "date": "2026-07-16",
+          "ref": "REF152",
+          "amount": "-11700",
+          "currency": "GBP",
+          "memo": "Final payout"
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-700",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-07-15,,\"REF151\",GBP,11000,110.00,\"Escrow\"\r\n2026-07-16,,\"REF152\",GBP,-11700,-117.00,\"Final payout\"\r\n"
+    },
+    {
+      "id": "16",
+      "file": "iif/invoice.iif",
+      "title": "Split invoice",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "EUR",
+      "opening": "22200",
+      "closing": "32700",
+      "rows": [
+        {
+          "date": "2026-03-02",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "12000",
+          "ref": "REF161",
+          "memo": "Invoice 14",
+          "currency": "EUR",
+          "splits": [
+            "-10000",
+            "-2000"
+          ]
+        },
+        {
+          "date": "2026-03-03",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1500",
+          "ref": "REF162",
+          "memo": "Bank charges",
+          "currency": "EUR",
+          "splits": [
+            "1500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "10500",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-03-02,,\"REF161\",EUR,12000,120.00,\"Invoice 14\"\r\n2026-03-03,,\"REF162\",EUR,-1500,-15.00,\"Bank charges\"\r\n"
+    },
+    {
+      "id": "17",
+      "file": "iif/factoring.iif",
+      "title": "Factoring fees",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "GBP",
+      "opening": "80000",
+      "closing": "66500",
+      "rows": [
+        {
+          "date": "2026-01-02",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-15000",
+          "ref": "REF171",
+          "memo": "Finance fee",
+          "currency": "GBP",
+          "splits": [
+            "12000",
+            "3000"
+          ]
+        },
+        {
+          "date": "2026-01-03",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "1500",
+          "ref": "REF172",
+          "memo": "Discount",
+          "currency": "GBP",
+          "splits": [
+            "-1500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-13500",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-01-02,,\"REF171\",GBP,-15000,-150.00,\"Finance fee\"\r\n2026-01-03,,\"REF172\",GBP,1500,15.00,\"Discount\"\r\n"
+    },
+    {
+      "id": "18",
+      "file": "iif/goods.iif",
+      "title": "Goods in transit",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "USD",
+      "opening": "500",
+      "closing": "-7501",
+      "rows": [
+        {
+          "date": "2026-04-06",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-8000",
+          "ref": "REF181",
+          "memo": "Inbound crates",
+          "currency": "USD",
+          "splits": [
+            "6000",
+            "2000"
+          ]
+        },
+        {
+          "date": "2026-04-07",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1",
+          "ref": "REF182",
+          "memo": "Rounding",
+          "currency": "USD",
+          "splits": [
+            "1"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-8001",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-04-06,,\"REF181\",USD,-8000,-80.00,\"Inbound crates\"\r\n2026-04-07,,\"REF182\",USD,-1,-0.01,\"Rounding\"\r\n"
+    },
+    {
+      "id": "19",
+      "file": "iif/duty.iif",
+      "title": "Import duties",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "CAD",
+      "opening": "110050",
+      "closing": "10000",
+      "rows": [
+        {
+          "date": "2026-02-11",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-100000",
+          "ref": "REF191",
+          "memo": "Duties",
+          "currency": "CAD",
+          "splits": [
+            "75000",
+            "25000"
+          ]
+        },
+        {
+          "date": "2026-02-12",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-50",
+          "ref": "REF192",
+          "memo": "Broker fee",
+          "currency": "CAD",
+          "splits": [
+            "50"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "-100050",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-02-11,,\"REF191\",CAD,-100000,-1000.00,\"Duties\"\r\n2026-02-12,,\"REF192\",CAD,-50,-0.50,\"Broker fee\"\r\n"
+    },
+    {
+      "id": "20",
+      "file": "iif/merchant.iif",
+      "title": "Merchant payout",
+      "group": "IIF",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "SEK",
+      "opening": "0",
+      "closing": "30000",
+      "rows": [
+        {
+          "date": "2026-05-18",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "20000",
+          "ref": "REF201",
+          "memo": "Card proceeds",
+          "currency": "SEK",
+          "splits": [
+            "-20000"
+          ]
+        },
+        {
+          "date": "2026-05-19",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "10500",
+          "ref": "REF202",
+          "memo": "Platform payout",
+          "currency": "SEK",
+          "splits": [
+            "-9500",
+            "-1000"
+          ]
+        },
+        {
+          "date": "2026-05-20",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-500",
+          "ref": "REF203",
+          "memo": "Processing",
+          "currency": "SEK",
+          "splits": [
+            "500"
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "net": "30000",
+      "difference": "0",
+      "csv": "value_date,booking_date,reference,currency,amount_cents,amount,memo\r\n2026-05-18,,\"REF201\",SEK,20000,200.00,\"Card proceeds\"\r\n2026-05-19,,\"REF202\",SEK,10500,105.00,\"Platform payout\"\r\n2026-05-20,,\"REF203\",SEK,-500,-5.00,\"Processing\"\r\n"
+    },
+    {
+      "id": "21",
+      "file": "faults/cent.mt940",
+      "title": "One cent drift",
+      "group": "Faults",
+      "parsed": true,
+      "format": "MT940",
+      "currency": "EUR",
+      "opening": "100000",
+      "closing": "115675",
+      "balanceCurrencies": [
+        "EUR",
+        "EUR"
+      ],
+      "rows": [
+        {
+          "date": "2025-12-30",
+          "booked": "2025-12-30",
+          "ref": "REF011",
+          "bankRef": "BANK011",
+          "marker": "C",
+          "currency": "EUR",
+          "amount": "25000",
+          "memo": "SEPA credit"
+        },
+        {
+          "date": "2025-12-31",
+          "booked": "2026-01-01",
+          "ref": "REF012",
+          "bankRef": "BANK012",
+          "marker": "D",
+          "currency": "EUR",
+          "amount": "-9100",
+          "memo": "Port charges"
+        },
+        {
+          "date": "2026-01-01",
+          "booked": "2026-01-01",
+          "ref": "REF013",
+          "bankRef": "BANK013",
+          "marker": "RD",
+          "currency": "EUR",
+          "amount": "125",
+          "memo": "Fee reversal"
+        },
+        {
+          "date": "2026-01-02",
+          "booked": "2026-01-02",
+          "ref": "REF014",
+          "bankRef": "BANK014",
+          "marker": "RC",
+          "currency": "EUR",
+          "amount": "-351",
+          "memo": "Credit correction"
+        }
+      ],
+      "ok": false,
+      "error": "BALANCE",
+      "net": "15674",
+      "difference": "-1",
+      "csv": null
+    },
+    {
+      "id": "22",
+      "file": "faults/truncated.xml",
+      "title": "Broken XML",
+      "group": "Faults",
+      "parsed": false,
+      "ok": false,
+      "error": "XML",
+      "rows": [],
+      "csv": null
+    },
+    {
+      "id": "23",
+      "file": "faults/mixed.xml",
+      "title": "Mixed currencies",
+      "group": "Faults",
+      "parsed": true,
+      "format": "camt.053",
+      "currency": "GBP",
+      "opening": "920000",
+      "closing": "619985",
+      "balanceCurrencies": [
+        "GBP",
+        "GBP"
+      ],
+      "rows": [
+        {
+          "date": "2026-06-01",
+          "booked": "2026-06-01",
+          "ref": "REF071",
+          "currency": "GBP",
+          "amount": "-120000",
+          "marker": "DBIT",
+          "memo": "Payroll A"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF072",
+          "currency": "USD",
+          "amount": "-180000",
+          "marker": "DBIT",
+          "memo": "Payroll B"
+        },
+        {
+          "date": "2026-06-02",
+          "booked": "2026-06-02",
+          "ref": "REF073",
+          "currency": "GBP",
+          "amount": "-15",
+          "marker": "DBIT",
+          "memo": "Batch fee"
+        }
+      ],
+      "ok": false,
+      "error": "CURRENCY",
+      "net": null,
+      "difference": null,
+      "csv": null
+    },
+    {
+      "id": "24",
+      "file": "faults/duplicate.qif",
+      "title": "Repeated reference",
+      "group": "Faults",
+      "parsed": true,
+      "format": "QIF",
+      "currency": "EUR",
+      "opening": "55500",
+      "closing": "51525",
+      "rows": [
+        {
+          "date": "2026-10-01",
+          "ref": "REF111",
+          "amount": "-1200",
+          "currency": "EUR",
+          "memo": "Metro, West"
+        },
+        {
+          "date": "2026-10-02",
+          "ref": "REF111",
+          "amount": "-2780",
+          "currency": "EUR",
+          "memo": "Night train"
+        },
+        {
+          "date": "2026-10-03",
+          "ref": "REF113",
+          "amount": "5",
+          "currency": "EUR",
+          "memo": "Fare credit"
+        }
+      ],
+      "ok": false,
+      "error": "DUPLICATE",
+      "net": "-3975",
+      "difference": "0",
+      "csv": null
+    },
+    {
+      "id": "25",
+      "file": "faults/split.iif",
+      "title": "Unbalanced split",
+      "group": "Faults",
+      "parsed": true,
+      "format": "IIF",
+      "currency": "EUR",
+      "opening": "22200",
+      "closing": "32700",
+      "rows": [
+        {
+          "date": "2026-03-02",
+          "marker": "DEPOSIT",
+          "account": "Bank",
+          "amount": "12000",
+          "ref": "REF161",
+          "memo": "Invoice 14",
+          "currency": "EUR",
+          "splits": [
+            "-10000",
+            "-1999"
+          ]
+        },
+        {
+          "date": "2026-03-03",
+          "marker": "CHECK",
+          "account": "Bank",
+          "amount": "-1500",
+          "ref": "REF162",
+          "memo": "Bank charges",
+          "currency": "EUR",
+          "splits": [
+            "1500"
+          ]
+        }
+      ],
+      "ok": false,
+      "error": "SPLIT",
+      "net": "10500",
+      "difference": "0",
+      "csv": null
+    }
+  ]
+}
+</script>
+<script>'use strict'
+const el = id => document.getElementById(id)
+const { summary: s, samples } = JSON.parse(el('data').textContent)
+const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;').replaceAll("'", '&#39;')
+const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
+const groups = ['All', ...new Set(samples.map(t => t.group))]
+let group = 'All'
+let selected = samples[0]
+const statusLabel = t => t.ok ? 'Balanced' : 'Blocked'
+const statusTag = t => `<span class="status ${t.ok ? '' : 'fail'}">${icon(t.ok ? 'check' : 'stop')}${statusLabel(t)}</span>`
+const reason = {
+  BALANCE: 'The calculated close differs from the reported close by one cent.',
+  XML: 'The XML contains an unsupported entity and ends before the entry closes. No rows were accepted.',
+  CURRENCY: 'Entry and account currencies differ. No amounts were combined.',
+  DUPLICATE: 'A transaction reference appears more than once. The balance alone cannot detect this.',
+  SPLIT: 'A bank entry and its offset lines do not sum to zero. Check the split amounts in cents.'
+}
+
+function metric(label, count, total) {
+  return `<div class="metric"><h3>${label}</h3>
+    <div class="row"><b>${Math.round(100 * count / total)}%</b><small>${count} / ${total}</small></div>
+    <div class="ticks" aria-hidden="true">${'<i></i>'.repeat(count)}${'<i class="miss"></i>'.repeat(total - count)}</div></div>`
+}
+el('metrics').innerHTML = metric('Parsed<span class="wide"> statements</span>', s.parsed, s.total)
+  + metric('Balanced<span class="wide"> normal samples</span>', s.reconciled, s.normal)
+  + metric('Blocked<span class="wide"> faults</span>', s.blocked, s.faults)
+
+function money(raw, plus = false) {
+  if (raw == null) return 'N/A'
+  const n = BigInt(raw)
+  const str = (n < 0n ? -n : n).toString().padStart(3, '0')
+  return (n < 0n ? '−' : plus && n > 0n ? '+' : '')
+    + str.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + str.slice(-2)
+}
+
+function historyChart(t) {
+  const values = [BigInt(t.opening)]
+  for (const row of t.rows) values.push(values.at(-1) + BigInt(row.amount))
+  const min = values.reduce((a, b) => a < b ? a : b)
+  const max = values.reduce((a, b) => a > b ? a : b)
+  const points = values.map((v, i) => [6 + i * 228 / t.rows.length, 54 - Number(46n * (v - min) / (max - min || 1n))])
+  return `<svg viewBox="0 0 240 62" role="img" aria-label="Running balance in cents, ${values.join(', ')}">
+    <defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#86f4c6" stop-opacity=".28"/><stop offset="1" stop-color="#86f4c6" stop-opacity="0"/></linearGradient></defs>
+    <path stroke="#32605e" stroke-width="1" stroke-dasharray="3 5" d="M6 8h228M6 31h228M6 54h228"/>
+    <polygon fill="url(#fill)" stroke="none" points="6,61 ${points.join(' ')} 234,61"/>
+    <polyline stroke="#9af2ca" stroke-width="2.5" points="${points.join(' ')}"/>
+    ${points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" stroke="#0b403f" fill="#adf9d5"/>`).join('')}</svg>`
+}
+
+function balances(t) {
+  if (!t.parsed) return ''
+  return `<div class="balance">
+    <div class="row"><div><small>Reported close · ${esc(t.currency)}</small><b>${money(t.closing)}</b></div>
+    ${t.net == null ? '' : historyChart(t)}</div>
+    <div class="stats"><div><small>Opening</small>${money(t.opening)}</div>
+    <div><small>Net change</small>${money(t.net, true)}</div>
+    <div class="${t.difference === '0' ? '' : 'warn'}"><small>Difference</small>${money(t.difference, true)}</div></div></div>`
+}
+
+function entries(t) {
+  return `<table aria-label="Bank entries in cents"><thead><tr><th>Value date</th><th>Transaction</th><th>Cents</th></tr></thead><tbody>`
+    + t.rows.map(r => `<tr><td>${esc(r.date)}${r.booked && r.booked !== r.date ? `<small>Booked<br>${esc(r.booked)}</small>` : ''}</td>
+    <td>${esc(r.memo)}<small>${esc(r.ref)}${r.marker ? ' · ' + esc(r.marker) : ''}</small>
+    ${r.splits ? `<small>Splits: ${r.splits.map(esc).join(', ')}</small>` : ''}</td>
+    <td class="${BigInt(r.amount) > 0n ? 'credit' : ''}">${BigInt(r.amount) > 0n ? '+' : ''}${esc(r.amount)}<small>${esc(r.currency)}</small></td></tr>`).join('')
+    + '</tbody></table>'
+}
+
+function detail() {
+  const t = selected
+  el('details').innerHTML = `<div class="row"><h2>${esc(t.title)}</h2>${statusTag(t)}</div>
+    <p class="filename">${esc(t.file)}</p>
+    ${t.ok ? '' : `<p class="notice"><b>Export blocked.</b> ${esc(reason[t.error])}</p>`}
+    ${balances(t)}
+    ${t.parsed ? `<div class="tabs"><button id="entries" aria-pressed="true">Entries (${t.rows.length})</button>
+    ${t.ok ? `<button id="preview" aria-pressed="false">CSV preview</button>
+    <a aria-label="Download CSV" download="sample-${esc(t.id)}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(t.csv)}">${icon('save')}<span class="wide">Download CSV</span></a>` : ''}</div>
+    <div id="content">${entries(t)}</div>` : ''}
+    <button class="back">Back to samples</button>`
+  if (t.ok) {
+    for (const id of ['entries', 'preview']) {
+      el(id).onclick = () => {
+        el('entries').setAttribute('aria-pressed', id === 'entries')
+        el('preview').setAttribute('aria-pressed', id === 'preview')
+        el('content').innerHTML = id === 'entries' ? entries(t) : '<pre>' + esc(t.csv) + '</pre>'
+      }
+    }
+  }
+  document.querySelector('.back').onclick = () => {
+    document.querySelector('[aria-current=true]').focus({ preventScroll: true })
+    el('library').scrollIntoView()
+  }
+}
+
+function list() {
+  const sort = {
+    id: (a, b) => a.id.localeCompare(b.id),
+    title: (a, b) => a.title.localeCompare(b.title, 'en'),
+    rows: (a, b) => b.rows.length - a.rows.length,
+    blocked: (a, b) => Number(a.ok) - Number(b.ok)
+  }
+  const visible = samples.filter(t => group === 'All' || t.group === group).sort(sort[el('order').value])
+  selected = visible[0]
+  el('count').textContent = visible.length
+  el('list').innerHTML = visible.map(t => `<button class="sample" data-id="${esc(t.id)}" aria-current="${t === selected}">
+    <span class="index">${esc(t.id)}</span>
+    <span><strong>${esc(t.title)}</strong><small>${esc(t.format ?? 'camt.053')} · ${t.parsed ? esc(t.currency) + ' · ' + t.rows.length + ' entries' : 'Invalid XML'}</small></span>
+    ${statusTag(t)}${icon('next')}</button>`).join('')
+  el('list').scrollTop = 0
+  detail()
+}
+el('filters').innerHTML = groups.map(g => `<button aria-pressed="${g === group}">${esc(g)}</button>`).join('')
+el('filters').onclick = event => {
+  if (!event.target.matches('button')) return
+  group = event.target.textContent
+  for (const b of el('filters').children) b.setAttribute('aria-pressed', b.textContent === group)
+  list()
+}
+el('order').onchange = list
+el('list').onclick = event => {
+  const button = event.target.closest('.sample')
+  if (!button) return
+  selected = samples.find(t => t.id === button.dataset.id)
+  for (const b of el('list').children) b.setAttribute('aria-current', b === button)
+  detail()
+  el('details').focus({ preventScroll: true })
+  if (matchMedia('(max-width:900px)').matches) el('details').scrollIntoView()
+}
+el('guide').onclick = () => {
+  const commands = ['parse', 'reconcile']
+  if (selected.ok) commands.push('convert-csv')
+  el('commands').innerHTML = commands.map(c => `<pre>node bin/ledger-bench.mjs ${c} fixtures/${esc(selected.file)}${c === 'convert-csv' ? ' --out rows.csv' : ''}</pre>`).join('')
+  document.querySelector('dialog').showModal()
+}
+el('close').onclick = () => document.querySelector('dialog').close()
+list()
+</script>
+</body>
+</html>

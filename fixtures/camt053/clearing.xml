@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-09</MsgId><CreDtTm>2026-02-13T18:00:00Z</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>STMT-09</Id><CreDtTm>2026-02-13T18:00:00Z</CreDtTm>
+      <Acct><Id><Othr><Id>DEMO-09</Id></Othr></Id><Ccy>PLN</Ccy></Acct>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="PLN">105.00</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-02-12</Dt></Dt>
+      </Bal>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="PLN">14.99</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Dt><Dt>2026-02-13</Dt></Dt>
+      </Bal>
+      <Ntry>
+        <NtryRef>REF091</NtryRef>
+        <Amt Ccy="PLN">120.00</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-02-12</Dt></BookgDt><ValDt><Dt>2026-02-12</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Clearing debit</AddtlNtryInf>
+      </Ntry>
+      <Ntry>
+        <NtryRef>REF092</NtryRef>
+        <Amt Ccy="PLN">0.01</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-02-13</Dt></BookgDt><ValDt><Dt>2026-02-13</Dt></ValDt>
+        <BkTxCd><Prtry><Cd>TRANSFER</Cd></Prtry></BkTxCd>
+        <AddtlNtryInf>Rounding credit</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

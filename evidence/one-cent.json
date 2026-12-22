@@ -1,0 +1,10 @@
+{
+  "format": "MT940",
+  "currency": "EUR",
+  "opening": "100000",
+  "closing": "115675",
+  "ok": false,
+  "error": "BALANCE",
+  "net": "15674",
+  "difference": "-1"
+}

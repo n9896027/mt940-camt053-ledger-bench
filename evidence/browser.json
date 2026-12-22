@@ -1,0 +1,115 @@
+{
+  "session": "ledger-bench-w2-s7",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 812,
+      "states": 51,
+      "minTarget": 44,
+      "maxOverflow": 0,
+      "han": 0,
+      "filters": [
+        "MT940",
+        "camt.053",
+        "QIF",
+        "IIF",
+        "Faults"
+      ],
+      "sorts": [
+        "blocked",
+        "title",
+        "rows",
+        "id"
+      ],
+      "details": 25,
+      "previews": 20,
+      "blocked": 5,
+      "downloads": 1,
+      "images": [
+        {
+          "file": "overview-375.png",
+          "width": 375,
+          "height": 812,
+          "purple": 0
+        },
+        {
+          "file": "detail-375.png",
+          "width": 375,
+          "height": 812,
+          "purple": 0
+        },
+        {
+          "file": "preview-375.png",
+          "width": 375,
+          "height": 812,
+          "purple": 0
+        },
+        {
+          "file": "blocked-375.png",
+          "width": 375,
+          "height": 812,
+          "purple": 0
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "states": 51,
+      "minTarget": 44,
+      "maxOverflow": 0,
+      "han": 0,
+      "filters": [
+        "MT940",
+        "camt.053",
+        "QIF",
+        "IIF",
+        "Faults"
+      ],
+      "sorts": [
+        "blocked",
+        "title",
+        "rows",
+        "id"
+      ],
+      "details": 25,
+      "previews": 20,
+      "blocked": 5,
+      "downloads": 1,
+      "images": [
+        {
+          "file": "overview-1440.png",
+          "width": 1440,
+          "height": 900,
+          "purple": 0
+        },
+        {
+          "file": "detail-1440.png",
+          "width": 1440,
+          "height": 900,
+          "purple": 0
+        },
+        {
+          "file": "preview-1440.png",
+          "width": 1440,
+          "height": 900,
+          "purple": 0
+        },
+        {
+          "file": "blocked-1440.png",
+          "width": 1440,
+          "height": 900,
+          "purple": 0
+        }
+      ]
+    }
+  ],
+  "outside": [],
+  "errors": [],
+  "console": [],
+  "offlineRequests": [],
+  "chromium": "159.0.8154.6",
+  "afterClose": "ECONNREFUSED",
+  "port": 52687,
+  "browserClosed": true
+}

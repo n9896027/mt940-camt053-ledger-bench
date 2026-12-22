@@ -1,0 +1,21 @@
+!Account
+NDemo 11
+TBank
+DControl EUR 555.00 515.25
+^
+!Type:Bank
+D10/01/2026
+T-12
+NREF111
+PMetro, West
+^
+D10/02/2026
+T-27.8
+NREF112
+PNight train
+^
+D10/03/2026
+T0.05
+NREF113
+PFare credit
+^

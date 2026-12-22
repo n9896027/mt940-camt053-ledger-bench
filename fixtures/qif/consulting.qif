@@ -1,0 +1,16 @@
+!Account
+NDemo 12
+TBank
+DControl USD 0.00 1234.99
+^
+!Type:Bank
+D11/02/2026
+T1,235.00
+NREF121
+PConsulting "A"
+^
+D11/04/2026
+T-0.01
+NREF122
+PTest settlement
+^

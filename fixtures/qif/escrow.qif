@@ -1,0 +1,16 @@
+!Account
+NDemo 15
+TBank
+DControl GBP 7.00 0.00
+^
+!Type:Bank
+D07/15/2026
+T110.00
+NREF151
+PEscrow
+^
+D07/16/2026
+T-117
+NREF152
+PFinal payout
+^
